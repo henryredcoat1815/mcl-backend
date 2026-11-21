@@ -10,9 +10,10 @@ class EtiquetaReactivo(models.Model):
     concentracion = models.DecimalField(max_digits=5, decimal_places=2, default=None)
     responsable = models.TextField(max_length=1000)
     num_cas = models.CharField(max_length=12, blank=True , null=True, default=None)
+    pictogramas = models.JSONField(default=list, blank=True)
 
 class EtiquetaSol(models.Model):
-    usuario = models.ForeignKey(Usuario, to_field=id, on_delete=models.CASCADE, related_name='etiquetas_reactivos')
+    usuario = models.ForeignKey(Usuario, to_field=id, on_delete=models.CASCADE, related_name='etiquetas_soluciones')
     nombre_sol = models.CharField(max_length=500)
     fecha_creacion = models.DateField(auto_now_add=True)
     fecha_caducidad = models.DateField(null = False, blank=False, default=date.today)
@@ -20,6 +21,7 @@ class EtiquetaSol(models.Model):
     responsable = models.TextField(max_length=1000)
     sustancias = models.TextField(max_length=1000)
     recomendaciones = models.TextField(max_length=2000)
+    pictogramas = models.JSONField(default=list, blank=True)
 
 class Pictograma(models.Model):
     nombre = models.CharField(max_length=200)
