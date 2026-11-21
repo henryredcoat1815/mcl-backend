@@ -9,7 +9,7 @@ class UsuarioManager(BaseUserManager):
                     raise ValueError("El usuario debe tener un nombre")
         if not correoElectronico:
             raise ValueError("El usuario debe tener un correo electrónico")
-        user = self.model(correoElectronico=self.normalize_email(correoElectronico))
+        user = self.model(nombre=nombre, correoElectronico=self.normalize_email(correoElectronico))
         user.set_password(password)
         user.save(using=self._db)
         return user
@@ -31,6 +31,7 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
     objects = UsuarioManager()
 
     USERNAME_FIELD = "correoElectronico"
+    REQUIRED_FIELDS = ["nombre"]
 
     def __str__(self):
         return self.get_username()
