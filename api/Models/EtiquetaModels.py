@@ -3,7 +3,7 @@ from api.models import Usuario
 from datetime import date
 
 class EtiquetaReactivo(models.Model):
-    usuario = models.ForeignKey(Usuario, to_field=id, on_delete=models.CASCADE, related_name='etiquetas_reactivos')
+    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='etiquetas_reactivos')
     nombre_reactivo = models.CharField(max_length=500)
     fecha_creacion = models.DateField(auto_now_add=True)
     fecha_caducidad = models.DateField(null = False, blank=False, default=date.today)
@@ -13,7 +13,7 @@ class EtiquetaReactivo(models.Model):
     pictogramas = models.JSONField(default=list, blank=True)
 
 class EtiquetaSol(models.Model):
-    usuario = models.ForeignKey(Usuario, to_field=id, on_delete=models.CASCADE, related_name='etiquetas_soluciones')
+    usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE, related_name='etiquetas_soluciones')
     nombre_sol = models.CharField(max_length=500)
     fecha_creacion = models.DateField(auto_now_add=True)
     fecha_caducidad = models.DateField(null = False, blank=False, default=date.today)

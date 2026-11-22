@@ -2,5 +2,8 @@ asgiref==3.13.0
 Django==6.1.3
 djangorestframework==3.18.3
 djangorestframework-simplejwt==5.5.1
-sqlparse==0.6.w1
+django-cors-headers==4.9.0
+django-environ==0.14.0
+whitenoise==6.12.0
+sqlparse==0.6.1
 tzdata==2026.6

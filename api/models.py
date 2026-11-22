@@ -1,6 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
-from api.Models.EtiquetaModels import EtiquetaReactivo, EtiquetaSol, Pictograma
+
 #Modelos para el manejo de usuarios
 class UsuarioManager(BaseUserManager):
     #metodo encargado de crear usuarios
