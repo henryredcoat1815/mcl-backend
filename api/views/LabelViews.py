@@ -6,17 +6,21 @@ from api.serializers.LabelSerializer import (
     EtiquetaSolSerializer,
 )
 
-class CrearEtiquetaReactivoView(generics.CreateAPIView):
+class CrearEtiquetaReactivoView(generics.ListCreateAPIView):
     serializer_class = EtiquetaReactivoSerializer
     permission_classes = [IsAuthenticated]
 
+    def get_queryset(self):
+        return EtiquetaReactivo.objects.filter(usuario=self.request.user)
+    
     def perform_create(self, serializer):
         serializer.save(usuario=self.request.user)
 
 
-class CrearEtiquetaSolView(generics.CreateAPIView):
+class CrearEtiquetaSolView(generics.ListCreateAPIView):
     serializer_class = EtiquetaSolSerializer
     permission_classes = [IsAuthenticated]
-
+    def get_queryset(self):
+        return EtiquetaSol.objects.filter(usuario=self.request.user)
     def perform_create(self, serializer):
         serializer.save(usuario=self.request.user)
