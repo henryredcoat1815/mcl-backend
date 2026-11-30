@@ -152,3 +152,10 @@ class RefreshCookieTokenView(APIView):
             return response
         except (TokenError, InvalidToken):
             return Response({"detail": "Token inválido."}, status=status.HTTP_401_UNAUTHORIZED)
+
+@method_decorator(ensure_csrf_cookie, name='dispatch')       
+class VerificarSesionView(APIView):
+    permission_classes = [IsAuthenticated]
+    def get(self, request):
+        return Response(status=status.HTTP_200_OK)
+

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from api.Models import Usuario
+from api.models import Usuario
 
 class PerfilUsuarioSerializer(serializers.ModelSerializer):
     class Meta:

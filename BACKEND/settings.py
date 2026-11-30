@@ -170,11 +170,16 @@ SIMPLE_JWT = {
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# SMTP de Gmail. Credenciales en .env:
+#   EMAIL_HOST_USER=tu_correo@alumnos.udg.mx
+#   EMAIL_HOST_PASSWORD=contraseña_de_aplicación_de_16_caracteres
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = env("EMAIL_HOST", default="smtp.gmail.com")
+EMAIL_PORT = env.int("EMAIL_PORT", default=587)
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
 
 # --- Auth ---
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
