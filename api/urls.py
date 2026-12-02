@@ -8,7 +8,8 @@ from api.views.LabelViews import (
     EtiquetaSolDetailView,
     ExportLabelsPDFView,
 )
-from api.views.ProfileViews import ProfileView
+from api.views.LabelViews import (CrearEtiquetaReactivoView, CrearEtiquetaSolView, EtiquetaReactivoDetailView, EtiquetaSolDetailView)
+from api.views.ProfileViews import ProfileView, RegisterUserView
 from api.views.EmailViews import send_reset_code, verify_reset_code
 
 
@@ -19,6 +20,7 @@ urlpatterns = [
     path('refresh/',RefreshCookieTokenView.as_view(), name='refresh'),
     path('logout/',LogoutView.as_view(),name="logout"),
     path("verificar-sesion/",VerificarSesionView.as_view(),name="verificar-sesion"),
+    path("register/", RegisterUserView.as_view(), name="registrar-usuario"),
     path("etiquetas/reactivos/", CrearEtiquetaReactivoView.as_view()),
     path("etiquetas/soluciones/", CrearEtiquetaSolView.as_view()),
     path('profile/', ProfileView.as_view(), name='profile'),

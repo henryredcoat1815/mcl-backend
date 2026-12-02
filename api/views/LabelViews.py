@@ -16,6 +16,7 @@ from api.serializers.LabelSerializer import (
     EtiquetaSolSerializer,
     ExportPDFSerializer,
 )
+from api.serializers.LabelSerializer import EtiquetaReactivoSerializer, EtiquetaSolSerializer
 
 
 class CrearEtiquetaReactivoView(generics.ListCreateAPIView):
