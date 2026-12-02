@@ -10,7 +10,7 @@ from api.views.LabelViews import (
 )
 from api.views.LabelViews import (CrearEtiquetaReactivoView, CrearEtiquetaSolView, EtiquetaReactivoDetailView, EtiquetaSolDetailView)
 from api.views.ProfileViews import ProfileView, RegisterUserView
-from api.views.EmailViews import send_reset_code, verify_reset_code
+from api.views.EmailViews import send_reset_code, verify_reset_code, cambiar_contrasena_reset
 
 
 router = DefaultRouter()
@@ -28,5 +28,6 @@ urlpatterns = [
     path('etiquetas/soluciones/<int:pk>/', EtiquetaSolDetailView.as_view(), name='etiqueta-sol-detail'),
     path('reset/enviar-codigo/', send_reset_code, name='reset-enviar-codigo'),
     path('reset/verificar-codigo/', verify_reset_code, name='reset-verificar-codigo'),
+    path('reset/cambiar-contrasena/', cambiar_contrasena_reset, name='reset-cambiar-contrasena'),
     path('etiquetas/exportar-pdf/', ExportLabelsPDFView.as_view(), name='exportar-etiquetas-pdf'),
 ]

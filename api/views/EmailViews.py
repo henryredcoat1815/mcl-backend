@@ -69,3 +69,26 @@ def verify_reset_code(request):
         return Response({'message': 'Código válido'})
     else:
         return Response({'error': 'Código incorrecto'}, status=400)
+
+@api_view(['POST'])
+def cambiar_contrasena_reset(request):
+    # Solo permite cambiar la contraseña si el correo pasó la verificación del código
+    email = request.data.get('email')
+    password = request.data.get('password')
+
+    if not email or not password:
+        return Response({'error': 'Email y contraseña son requeridos'}, status=400)
+    if len(password) < 8:
+        return Response({'error': 'La contraseña debe tener al menos 8 caracteres'}, status=400)
+    if not cache.get(f"reset_verified_{email}"):
+        return Response({'error': 'Debes verificar tu código antes de cambiar la contraseña'}, status=403)
+
+    try:
+        usuario = Usuario.objects.get(correoElectronico=email)
+    except Usuario.DoesNotExist:
+        return Response({'error': 'Usuario no existe'}, status=400)
+
+    usuario.set_password(password)
+    usuario.save(update_fields=['password'])
+    cache.delete(f"reset_verified_{email}")  # de un solo uso
+    return Response({'message': 'Contraseña actualizada'})
