@@ -14,3 +14,11 @@ class EtiquetaSolSerializer(serializers.ModelSerializer):
         model = EtiquetaSol
         fields = '__all__'
         read_only_fields = ['usuario']
+
+
+
+class ExportPDFSerializer(serializers.Serializer):
+    tipo = serializers.ChoiceField(choices=["reactivo", "solucion"])
+    etiqueta_id = serializers.IntegerField(min_value=1)
+    paper = serializers.ChoiceField(choices=["A4", "LETTER"])
+    quantity = serializers.IntegerField(min_value=1, max_value=240)

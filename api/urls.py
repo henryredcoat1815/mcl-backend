@@ -1,9 +1,17 @@
 from django.urls import path,include
 from rest_framework.routers import DefaultRouter
 from api.views.AuthViews import *
-from api.views.LabelViews import (CrearEtiquetaReactivoView, CrearEtiquetaSolView, EtiquetaReactivoDetailView, EtiquetaSolDetailView, etiquetaSolDetailView)
+from api.views.LabelViews import (
+    CrearEtiquetaReactivoView,
+    CrearEtiquetaSolView,
+    EtiquetaReactivoDetailView,
+    EtiquetaSolDetailView,
+    ExportLabelsPDFView,
+)
 from api.views.ProfileViews import ProfileView
 from api.views.EmailViews import send_reset_code, verify_reset_code
+
+
 router = DefaultRouter()
 urlpatterns = [
     path('',include(router.urls)),
@@ -18,4 +26,5 @@ urlpatterns = [
     path('etiquetas/soluciones/<int:pk>/', EtiquetaSolDetailView.as_view(), name='etiqueta-sol-detail'),
     path('reset/enviar-codigo/', send_reset_code, name='reset-enviar-codigo'),
     path('reset/verificar-codigo/', verify_reset_code, name='reset-verificar-codigo'),
+    path('etiquetas/exportar-pdf/', ExportLabelsPDFView.as_view(), name='exportar-etiquetas-pdf'),
 ]
