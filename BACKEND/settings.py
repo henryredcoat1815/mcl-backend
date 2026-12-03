@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 from datetime import timedelta
 import environ, os
+import dj_database_url
 
 # --- Entorno (.env) ---
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,7 +28,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-xelfwx&xi(ooyh$zh*%y(560npdx-22m9#e(^b3)^jm+-v3h&h'
+SECRET_KEY = env("SECRET_KEY", default='django-insecure-xelfwx&xi(ooyh$zh*%y(560npdx-22m9#e(^b3)^jm+-v3h&h')  # en Render: SECRET_KEY propia
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool("DEBUG", default=True)  # en Render: DEBUG=False
@@ -58,6 +59,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # sirve archivos estáticos en Render
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -93,7 +95,13 @@ WSGI_APPLICATION = 'BACKEND.wsgi.application'
 # Si existe DATABASE_URL (Render: postgres://usuario:clave@host:5432/base?sslmode=require)
 # se usa PostgreSQL; si no, SQLite local.
 if env("DATABASE_URL", default=None):
-    DATABASES = {"default": env.db("DATABASE_URL")}
+    link = env("DATABASE_URL", default=None)
+    DATABASES = {
+    'default': dj_database_url.config(
+        default=link,
+        conn_max_age=600
+    )
+}
 else:
     DATABASES = {
         'default': {
@@ -137,8 +145,12 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR, "static/")  # Nginx sirve /static/ desde aquí
+STATIC_URL = '/static/'
+if not DEBUG:
+    # Tell Django to copy static assets into a path called `staticfiles` (this is specific to Render)
+    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+else:
+    STATIC_ROOT = os.path.join(BASE_DIR, "static/")  # Nginx sirve /static/ desde aquí
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
@@ -152,6 +164,7 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
+
 
 # --- DRF / JWT ---
 REST_FRAMEWORK = {
