@@ -158,6 +158,11 @@ REST_FRAMEWORK = {
         "rest_framework.renderers.JSONRenderer",
         "rest_framework.renderers.BrowsableAPIRenderer",
     ],
+    # Límite para llamadas sin sesión (previsualización y PDF de etiquetas locales)
+    "DEFAULT_THROTTLE_RATES": {"anon": env("THROTTLE_ANON_RATE", default="120/minute")},
+    # Proxies delante de Django (p. ej. nginx = 1). Con 0 se usa la IP de la conexión,
+    # así el límite por IP no se puede evadir con el encabezado X-Forwarded-For.
+    "NUM_PROXIES": env.int("NUM_PROXIES", default=0),
 }
 
 SIMPLE_JWT = {
@@ -180,6 +185,10 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
+
+# --- CAS Common Chemistry ---
+# API_KEY_CAS=tu_clave en el .env del backend
+API_KEY_CAS = env("API_KEY_CAS", default="")
 
 # --- Auth ---
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

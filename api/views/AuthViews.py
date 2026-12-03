@@ -38,7 +38,7 @@ class obtenerParTokenView(GenericAPIView):
             if remember:
                 refresh.set_exp(lifetime=timedelta(days=7))
             else:
-                refresh.set_exp(lifetime=timedelta(hours=1))
+                refresh.set_exp(lifetime=timedelta(days=1))
 
             access_token = str(refresh.access_token)
             refresh_token = str(refresh)
@@ -78,7 +78,7 @@ class CambiarDuracionSesionView(APIView):
         if remember:
             refresh.set_exp(lifetime=timedelta(days=7))
         else:
-            refresh.set_exp(lifetime=timedelta(hours=1))
+            refresh.set_exp(lifetime=timedelta(days=1))
 
         access_token = str(refresh.access_token)
         refresh_token = str(refresh)
