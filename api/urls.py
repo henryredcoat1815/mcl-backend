@@ -11,6 +11,7 @@ from api.views.LabelViews import (
 from api.views.LabelViews import (CrearEtiquetaReactivoView, CrearEtiquetaSolView, EtiquetaReactivoDetailView, EtiquetaSolDetailView)
 from api.views.ProfileViews import ProfileView, RegisterUserView
 from api.views.EmailViews import send_reset_code, verify_reset_code, cambiar_contrasena_reset
+from api.views.ContactoViews import enviar_contacto
 
 
 router = DefaultRouter()
@@ -21,6 +22,7 @@ urlpatterns = [
     path('logout/',LogoutView.as_view(),name="logout"),
     path("verificar-sesion/",VerificarSesionView.as_view(),name="verificar-sesion"),
     path("register/", RegisterUserView.as_view(), name="registrar-usuario"),
+    path("cambiar-duracion-sesion", CambiarDuracionSesionView.as_view(), name="cambiar-duracion"),
     path("etiquetas/reactivos/", CrearEtiquetaReactivoView.as_view()),
     path("etiquetas/soluciones/", CrearEtiquetaSolView.as_view()),
     path('profile/', ProfileView.as_view(), name='profile'),
@@ -30,4 +32,5 @@ urlpatterns = [
     path('reset/verificar-codigo/', verify_reset_code, name='reset-verificar-codigo'),
     path('reset/cambiar-contrasena/', cambiar_contrasena_reset, name='reset-cambiar-contrasena'),
     path('etiquetas/exportar-pdf/', ExportLabelsPDFView.as_view(), name='exportar-etiquetas-pdf'),
+    path('contacto/', enviar_contacto, name='contacto'),
 ]

@@ -83,7 +83,7 @@ class CambiarDuracionSesionView(APIView):
         access_token = str(refresh.access_token)
         refresh_token = str(refresh)
 
-        response = Response({"detail": "Duración de sesión actualizada"}, status=200)
+        response = Response({"detail": "Duración de sesión actualizada", "estado":remember}, status=200)
 
         response.set_cookie(
             key='access_token',

@@ -11,7 +11,7 @@ class EmailServiceError(Exception):
     """Se lanza cuando no se pudo enviar el correo por SMTP."""
 
 
-def enviar_correo(to, subject, html, text=None, imagenes=None):
+def enviar_correo(to, subject, html, text=None, imagenes=None, reply_to=None):
     """
     Envía un correo por SMTP (Gmail) usando el remitente de EMAIL_HOST_USER.
 
@@ -30,6 +30,7 @@ def enviar_correo(to, subject, html, text=None, imagenes=None):
         body=text or "",
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=destinatarios,
+        reply_to=reply_to,
     )
     if html:
         msg.attach_alternative(html, "text/html")
