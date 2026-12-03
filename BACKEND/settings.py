@@ -33,13 +33,13 @@ SECRET_KEY = env("SECRET_KEY", default='django-insecure-xelfwx&xi(ooyh$zh*%y(560
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool("DEBUG", default=True)  # en Render: DEBUG=False
 
-ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["127.0.0.1", "localhost"])
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["127.0.0.1", "localhost","mcl-backend.onrender.com"])
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[
-    "http://localhost:5173",
+    "http://localhost:5173","https://mcl-backend.onrender.com"
 ])
 CORS_ALLOW_CREDENTIALS = True  # La auth usa cookies (access_token), el navegador debe enviarlas
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[
-    "http://localhost:5173",
+    "http://localhost:5173", "https://mcl-backend.onrender.com"
 ])
 
 # Application definition
