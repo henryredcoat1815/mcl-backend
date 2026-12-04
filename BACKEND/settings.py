@@ -197,7 +197,10 @@ SIMPLE_JWT = {
 # URL pública del backend (los correos la usan para cargar el logo).
 # En Render se toma sola de RENDER_EXTERNAL_HOSTNAME.
 _host_render = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
-PUBLIC_BASE_URL = f"https://{_host_render}" if _host_render else env("PUBLIC_BASE_URL", default="http://127.0.0.1:8000")
+PUBLIC_BASE_URL = env(
+    "PUBLIC_BASE_URL",
+    default=f"https://{_host_render}" if _host_render else "https://mcl-backend.onrender.com",
+)
 
 # Correo con Brevo (API HTTP; Render bloquea SMTP). Variables de entorno:
 #   BREVO_API_KEY=clave_de_api_de_brevo
