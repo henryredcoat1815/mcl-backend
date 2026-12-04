@@ -36,13 +36,14 @@ def send_reset_code(request):
 def send_reset_email(email, codigo):
     # Se ejecuta en un hilo: los errores se registran en el log (no se puede devolver Response aquí).
     try:
-        html_content = render_to_string('email/reset_password.html', {'codigo': codigo})
+        # Brevo no soporta imágenes incrustadas (cid:), así que el logo se carga desde su URL pública
+        logo_url = f"{settings.PUBLIC_BASE_URL}/static/email/logo_email.png"
+        html_content = render_to_string('email/reset_password.html', {'codigo': codigo, 'logo_url': logo_url})
         enviar_correo(
             to=email,
             subject='Código de restablecimiento seguro',
             html=html_content,
             text=f'Tu código de verificación es: {codigo}',
-            imagenes={'logo_mcl': os.path.join(settings.MEDIA_ROOT, 'logo_email.png')},
         )
     except Exception:
         logger.exception("No se pudo enviar el correo de restablecimiento a %s", email)
