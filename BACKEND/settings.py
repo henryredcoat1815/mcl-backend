@@ -45,6 +45,7 @@ CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[
 # Application definition
 
 INSTALLED_APPS = [
+    'anymail',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -193,16 +194,16 @@ SIMPLE_JWT = {
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-# SMTP de Gmail. Credenciales en .env:
-#   EMAIL_HOST_USER=tu_correo@alumnos.udg.mx
-#   EMAIL_HOST_PASSWORD=contraseña_de_aplicación_de_16_caracteres
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = env("EMAIL_HOST", default="smtp.gmail.com")
-EMAIL_PORT = env.int("EMAIL_PORT", default=587)
-EMAIL_USE_TLS = True
+# Correo con Brevo (API HTTP; Render bloquea SMTP). Variables de entorno:
+#   BREVO_API_KEY=clave_de_api_de_brevo
+#   EMAIL_HOST_USER=correo_verificado_como_remitente_en_brevo
+EMAIL_BACKEND = 'anymail.backends.brevo.EmailBackend'
+ANYMAIL = {
+    "BREVO_API_KEY": env("BREVO_API_KEY", default=""),
+}
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
-EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
+EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", default=10)
 
 # --- CAS Common Chemistry ---
 # API_KEY_CAS=tu_clave en el .env del backend

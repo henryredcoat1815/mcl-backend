@@ -13,15 +13,15 @@ class EmailServiceError(Exception):
 
 def enviar_correo(to, subject, html, text=None, imagenes=None, reply_to=None):
     """
-    Envía un correo por SMTP (Gmail) usando el remitente de EMAIL_HOST_USER.
+    Envía un correo por la API de Brevo (vía django-anymail) con el remitente DEFAULT_FROM_EMAIL.
 
     `to` puede ser un email o una lista de emails.
     `imagenes` es un dict {cid: ruta_del_archivo} para imágenes incrustadas;
     en el HTML se referencian como src="cid:<cid>".
     Lanza EmailServiceError si falta la configuración o si el envío falla.
     """
-    if not settings.EMAIL_HOST_USER or not settings.EMAIL_HOST_PASSWORD:
-        raise EmailServiceError("EMAIL_HOST_USER o EMAIL_HOST_PASSWORD no están configurados en .env")
+    if not settings.ANYMAIL["BREVO_API_KEY"] or not settings.DEFAULT_FROM_EMAIL:
+        raise EmailServiceError("BREVO_API_KEY o EMAIL_HOST_USER no están configurados")
 
     destinatarios = [to] if isinstance(to, str) else list(to)
 
@@ -46,5 +46,5 @@ def enviar_correo(to, subject, html, text=None, imagenes=None, reply_to=None):
     try:
         return msg.send()
     except Exception as e:
-        logger.exception("Error enviando correo por SMTP a %s", destinatarios)
+        logger.exception("Error enviando correo con Brevo a %s", destinatarios)
         raise EmailServiceError(str(e)) from e
